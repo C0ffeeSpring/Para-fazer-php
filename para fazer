@@ -1,0 +1,101 @@
+<?php
+
+require_once("modelo/Prato.php");
+require_once("modelo/Pedido.php");
+
+function listarPedidos($pratos) {
+   foreach($pratos as $oi)
+    print
+}
+
+
+function retornaNumero($pratos, $numero) {
+    //Encontra o fabricante no array
+    foreach($pratos as $pra) {
+        if($numero == $pra->getNumero())
+            return $pra;
+    }
+
+    return null;
+}
+
+
+$pratos = array(
+    new Prato(1, "Camarao a Milanesa", 110.00),
+    new Prato(2, "Pizza Margherita", 80.00),
+    new Prato(3, "Macarrão à Carbonara", 60.00),
+    new Prato(4, "Bife à Parmegiana ", 75.00),
+    new Prato(5, "Risoto ao Funghi ", 70.00),
+);
+$pedidos = array();
+
+do {
+    echo "\n\n------MENU------\n";
+    echo "1- Cadastrar pedido\n";
+    echo "2- Excluir pedido\n";
+    echo "3- Listar pedidos\n";
+    echo "0- Sair\n";
+    $opcao = readline("Informe a opção: ");
+
+    echo "\n";
+
+    switch($opcao) {
+        case 1:
+
+            $ped = new Pedido;
+        $ped->setNomeCliente(readline("Qual o nome do cliente: "));
+        $ped->setNomeGarcom(readline("\n Qual o nome do garcom: "));
+        $num = readline("fale o numero: ");
+        
+
+        $pra = null;
+               while($pra == null) {
+                   echo "\nCadastrado \n";
+                   foreach($pratos as $p)
+                      $pra = retornaNumero($pratos, $num);
+           }
+           $ped->setPrato($pra);
+           array_push($pedidos, $ped);
+        break;
+    
+
+     
+   
+
+        case 2:
+            listarPedidos($pratos);
+            if(count($pratos) > 0) {
+                $idx = readline("Informe o índice do pedido para cancelar: ");
+                if($idx > 0 && $idx <= count($pratos))
+                    array_splice($pratos, $idx-1, 1);
+                else
+                    echo "Índice inválido!\n";
+            }
+            break;
+
+        case 3:
+            listarPedidos($pedidos);
+            break;
+
+
+             case 4:
+                $somatorio = 0;
+           foreach($pratos as $d){
+            $somatorio += $d->getValor();
+            return $somatorio;
+            print $somatorio;
+            
+           }
+            break;
+
+        case 0:
+            echo "Programa encerrado!\n";
+            break;
+
+        default:
+            echo "Opção inválida!\n";
+
+       }   } while($opcao != 0);
+
+
+    
